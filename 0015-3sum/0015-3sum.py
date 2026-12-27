@@ -2,20 +2,21 @@ class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         ans = []
         nums.sort()
-        i = 0
-        if nums[i] > 0:
-            return []
-        for i in range(len(nums) - 2):
+        if nums[0] > 0:
+            return ans
+        
+        n = len(nums)
+        for i in range(n - 2):
             if i > 0 and nums[i] == nums[i-1]:
                 continue
             target = -nums[i]
             j = i + 1
-            k = len(nums) - 1
+            k = n - 1
             while j < k:
-                if nums[j] + nums[k] > target:
-                    k -= 1
-                elif nums[j] + nums[k] < target:
+                if nums[j] + nums[k] < target:
                     j += 1
+                elif nums[j] + nums[k] > target:
+                    k -= 1
                 else:
                     ans.append([nums[i], nums[j], nums[k]])
                     while j < k and nums[j] == nums[j + 1]:
