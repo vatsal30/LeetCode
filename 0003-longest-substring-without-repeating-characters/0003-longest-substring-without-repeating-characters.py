@@ -1,11 +1,11 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        left = 0
-        ans = 0
+        ans, left = 0, 0
         visited = {}
         for right in range(len(s)):
-            if s[right] in visited and left <= visited[s[right]]:
-                left = visited[s[right]] + 1
-            visited[s[right]] = right
+            visited[s[right]] = visited.get(s[right], 0) + 1
+            while visited[s[right]] > 1:
+                visited[s[left]] -= 1
+                left += 1
             ans = max(ans, right - left + 1)
         return ans
