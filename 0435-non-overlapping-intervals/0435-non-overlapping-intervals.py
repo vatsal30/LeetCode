@@ -12,6 +12,5 @@ class Solution:
                     last = i
                 ans += 1
             else:
-                # print(start, end)
                 last = i
         return ans
