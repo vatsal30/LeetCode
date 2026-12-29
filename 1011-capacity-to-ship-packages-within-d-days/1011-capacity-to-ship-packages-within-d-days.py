@@ -1,22 +1,22 @@
 class Solution:
     def countDays(self, weights, capacity):
         days = 1
-        current = 0
+        available = capacity
         for weight in weights:
-            if current + weight <= capacity:
-                current += weight
+            if available >= weight:
+                available -= weight
             else:
+                available = capacity - weight
                 days += 1
-                current = weight
         return days
 
     def shipWithinDays(self, weights: list[int], days: int) -> int:
-        low = max(weights)
-        high = sum(weights)
-        while low < high:
-            mid = low + (high - low) // 2
-            if self.countDays(weights, mid) <= days:
-                high = mid
+        left, right = max(weights), sum(weights)
+        while left < right:
+            mid = left + (right - left) // 2
+            curr_days = self.countDays(weights, mid)
+            if curr_days <= days:
+                right = mid
             else:
-                low = mid + 1
-        return low
+                left = mid + 1
+        return left
