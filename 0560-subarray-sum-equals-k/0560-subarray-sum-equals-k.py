@@ -6,7 +6,7 @@ class Solution:
         seen[0] = 1
         for num in nums:
             total += num
-            ans += seen[total - k]
+            ans += seen.get(total - k, 0)
             seen[total] += 1
         return ans
         
