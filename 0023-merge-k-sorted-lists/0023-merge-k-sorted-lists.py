@@ -3,21 +3,25 @@
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
+
 import heapq
 
 class Solution:
-    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
-        heap = []
-        for i, node in enumerate(lists):
+    def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
+        nodes = []
+        head = ListNode()
+        for idx, node in enumerate(lists):
             if node:
-                heapq.heappush(heap, (node.val, i, node))
-
-        dummy = ListNode(0, None)
-        curr = dummy
-        while heap:
-            val, index, node = heapq.heappop(heap)
+                heapq.heappush(nodes, (node.val, idx, node))
+        
+        curr = head
+        while nodes:
+            _, idx, node = heapq.heappop(nodes)
             curr.next = node
             curr = curr.next
-            if node.next:
-                heapq.heappush(heap, (node.next.val, index, node.next))
-        return dummy.next
+            t = node.next
+            if t:
+                heapq.heappush(nodes, (t.val, idx, t))
+            
+        return head.next
+        
