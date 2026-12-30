@@ -1,39 +1,22 @@
 class Solution:
-    def bfs(self, row, col, vis, grid):
-        vis[row][col] = 1
-        queue = []
-        queue.append((row,col))
-        row_c = len(grid)
-        col_c = len(grid[0])
-
-        while queue:
-            row, col = queue.pop(0)
-            for i in range(-1, 2, 1):
-                nrow = row + i
-                ncol = col 
-                if (nrow>=0 and nrow<row_c and ncol>=0 and ncol<col_c and grid[nrow][ncol]=='1' and vis[nrow][ncol]!=1):
-                    vis[nrow][ncol] = 1
-                    queue.append((nrow,ncol))
-            for j in range(-1, 2, 1):
-                nrow = row
-                ncol = col + j
-                if (nrow>=0 and nrow<row_c and ncol>=0 and ncol<col_c and grid[nrow][ncol]=='1' and vis[nrow][ncol]!=1):
-                    vis[nrow][ncol] = 1
-                    queue.append((nrow,ncol))
-
-
-    def numIslands(self,grid):
-        #code here
-        row_c = len(grid)
-        col_c = len(grid[0])
-        no_islands = 0
-
-        vis = [[0 for j in range(col_c)] for i in range(row_c)]
-
-        for row in range(row_c):
-            for col in range(col_c):
-
-                if (vis[row][col] != 1 and grid[row][col] == '1'):
-                    no_islands += 1
-                    self.bfs(row, col, vis, grid)
-        return no_islands
+    
+    def numIslands(self, grid: List[List[str]]) -> int:
+        DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+        def dfs(r, c, vis):
+            if  not (0 <= r < len(grid) and 0 <= c < len(grid[0])) or grid[r][c] == "0":
+                return 
+            for dx, dy in DIRECTIONS:
+                x = r + dx
+                y = c + dy
+                if (x, y) not in vis:
+                    vis.add((x, y))
+                    dfs(x, y, vis)
+            
+        vis = set()
+        cnt = 0
+        for r in range(len(grid)):
+            for c in range(len(grid[0])):
+                if grid[r][c] == "1" and (r, c) not in vis:
+                    cnt += 1
+                    dfs(r, c, vis)
+        return cnt
