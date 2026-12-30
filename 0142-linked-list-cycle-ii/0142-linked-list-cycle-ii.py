@@ -14,8 +14,7 @@ class Solution:
             if slow == fast:
                 isCycle = True
                 break
-        
-        print(isCycle)
+
         if isCycle:
             curr = head
             while curr and slow:
