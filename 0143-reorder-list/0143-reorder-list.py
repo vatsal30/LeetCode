@@ -4,11 +4,11 @@
 #         self.val = val
 #         self.next = next
 class Solution:
-    def reorderList(self, head: Optional[ListNode]) -> None:
+    def reorderList(self, head: ListNode | None) -> None:
         """
         Do not return anything, modify head in-place instead.
         """
-        slow = fast = head
+        slow, fast = head, head
         while fast and fast.next:
             slow = slow.next
             fast = fast.next.next
@@ -16,17 +16,15 @@ class Solution:
         prev, curr = None, slow.next
         slow.next = None
         while curr:
-            next_node = curr.next
+            t = curr.next
             curr.next = prev
-            prev = curr
-            curr = next_node
-        second = prev
+            prev, curr = curr, t
 
-        first = head
-        while second:
-            temp1 = first.next
-            temp2 = second.next
-            first.next = second
-            second.next = temp1
-            second = temp2
-            first = temp1        
+        curr, mid = head, prev
+        while mid:
+            t = curr.next
+            curr.next = mid
+            mid = mid.next
+            curr.next.next = t
+            curr = t
+        
